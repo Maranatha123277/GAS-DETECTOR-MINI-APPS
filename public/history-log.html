@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>History / Log | Gas Monitor Mini App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="assets/css/gas-monitoring.css" onerror="this.onerror=null;this.href='public/assets/css/gas-monitoring.css';">
+</head>
+<body data-page="history">
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <div class="brand-box">
+            <div class="brand-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+                <h4>Gas Monitor</h4>
+                <span>Fuzzy TSK System</span>
+            </div>
+        </div>
+
+        <div class="menu-label">Main Menu</div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class=""><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+            <a href="analisis-fuzzy-tsk.html" class=""><i class="bi bi-diagram-3"></i><span>Analisis Fuzzy TSK</span></a>
+            <a href="history-log.html" class="active"><i class="bi bi-clock-history"></i><span>History / Log</span></a>
+            <a href="pengaturan.html" class=""><i class="bi bi-sliders2-vertical"></i><span>Pengaturan</span></a>
+            <a href="dokumentasi.html" class=""><i class="bi bi-journal-text"></i><span>Dokumentasi</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="small-status"><span class="status-dot"></span>Sistem Online</div>
+        </div>
+    </aside>
+
+    <section class="app-main">
+        <header class="app-topbar">
+            <div>
+                <h2>History / Log</h2>
+                <p>Riwayat pembacaan sensor dan status sistem</p>
+                <div class="api-status" id="apiStatus">Menunggu data server...</div>
+            </div>
+            <div class="admin-profile">
+                <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+                <div><strong>Admin</strong><span>Administrator</span></div>
+            </div>
+        </header>
+
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="">Dashboard</a>
+            <a href="analisis-fuzzy-tsk.html" class="">Fuzzy</a>
+            <a href="history-log.html" class="active">History</a>
+            <a href="pengaturan.html" class="">Pengaturan</a>
+            <a href="dokumentasi.html" class="">Dokumentasi</a>
+        </nav>
+
+        <main class="content-wrapper">
+
+<div class="grid-2">
+    <div class="panel">
+        <div class="panel-title"><div><h5>Filter Data</h5><p>Saring riwayat berdasarkan tanggal, event, atau status.</p></div><div class="icon-circle icon-blue"><i class="bi bi-funnel"></i></div></div>
+        <div class="filter-row"><div class="form-group"><label>Tanggal</label><input type="date" class="form-control"></div><div class="form-group"><label>Jenis Event</label><select class="form-select"><option>Semua</option><option>Sensor</option><option>Alarm</option></select></div><div class="form-group"><label>Status</label><select class="form-select"><option>Semua</option><option>Normal</option><option>Warning</option><option>Bahaya</option></select></div></div>
+    </div>
+    <div class="panel">
+        <div class="panel-title"><div><h5>Ringkasan Status</h5><p>Jumlah kejadian berdasarkan tingkat keparahan.</p></div><div class="icon-circle icon-yellow"><i class="bi bi-bar-chart-line"></i></div></div>
+        <div class="history-summary-grid"><div class="hs-card normal"><div class="hs-label"><i class="bi bi-check-circle-fill"></i> Normal</div><div class="hs-count" id="normalCount">0</div></div><div class="hs-card warning"><div class="hs-label"><i class="bi bi-exclamation-triangle-fill"></i> Warning</div><div class="hs-count" id="warningCount">0</div></div><div class="hs-card danger"><div class="hs-label"><i class="bi bi-x-octagon-fill"></i> Bahaya</div><div class="hs-count" id="bahayaCount">0</div></div></div>
+    </div>
+</div>
+<div class="panel" style="margin-bottom:22px;">
+    <div class="panel-title"><div><h5>Riwayat Data Sensor</h5><p>Log pembacaan sensor beserta hasil analisis Fuzzy TSK.</p></div><div class="icon-circle icon-green"><i class="bi bi-clock-history"></i></div></div>
+    <div style="overflow-x:auto;"><table class="custom-table"><thead><tr><th>Waktu</th><th>Event</th><th>MQ-2</th><th>MQ-7</th><th>MQ-135</th><th>Skor Fuzzy</th><th>Status</th></tr></thead><tbody id="historyTableBody"><tr><td colspan="7" style="text-align:center; padding:32px; color:var(--gm-text-muted);">Memuat data...</td></tr></tbody></table></div>
+</div>
+        </main>
+    </section>
+</div>
+
+<script>
+(function () {
+    function loadAppScript(src, fallbackSrc) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.onerror = function () {
+            if (fallbackSrc) loadAppScript(fallbackSrc, null);
+        };
+        document.body.appendChild(script);
+    }
+    loadAppScript('assets/js/app.js', 'public/assets/js/app.js');
+})();
+</script>
+
+</body>
+</html>

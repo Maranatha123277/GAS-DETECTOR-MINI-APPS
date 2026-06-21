@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengaturan | Gas Monitor Mini App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="assets/css/gas-monitoring.css" onerror="this.onerror=null;this.href='public/assets/css/gas-monitoring.css';">
+</head>
+<body data-page="settings">
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <div class="brand-box">
+            <div class="brand-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+                <h4>Gas Monitor</h4>
+                <span>Fuzzy TSK System</span>
+            </div>
+        </div>
+
+        <div class="menu-label">Main Menu</div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class=""><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+            <a href="analisis-fuzzy-tsk.html" class=""><i class="bi bi-diagram-3"></i><span>Analisis Fuzzy TSK</span></a>
+            <a href="history-log.html" class=""><i class="bi bi-clock-history"></i><span>History / Log</span></a>
+            <a href="pengaturan.html" class="active"><i class="bi bi-sliders2-vertical"></i><span>Pengaturan</span></a>
+            <a href="dokumentasi.html" class=""><i class="bi bi-journal-text"></i><span>Dokumentasi</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="small-status"><span class="status-dot"></span>Sistem Online</div>
+        </div>
+    </aside>
+
+    <section class="app-main">
+        <header class="app-topbar">
+            <div>
+                <h2>Pengaturan</h2>
+                <p>Konfigurasi tampilan sistem dan dokumentasi parameter</p>
+                <div class="api-status" id="apiStatus">Menunggu data server...</div>
+            </div>
+            <div class="admin-profile">
+                <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+                <div><strong>Admin</strong><span>Administrator</span></div>
+            </div>
+        </header>
+
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="">Dashboard</a>
+            <a href="analisis-fuzzy-tsk.html" class="">Fuzzy</a>
+            <a href="history-log.html" class="">History</a>
+            <a href="pengaturan.html" class="active">Pengaturan</a>
+            <a href="dokumentasi.html" class="">Dokumentasi</a>
+        </nav>
+
+        <main class="content-wrapper">
+
+<div class="grid-2"><div class="panel"><div class="panel-title"><div><h5>1. Threshold Sensor</h5><p>Batas nilai minimum dan maksimum tiap sensor.</p></div><div class="icon-circle icon-blue"><i class="bi bi-sliders"></i></div></div><table class="custom-table"><thead><tr><th>Sensor</th><th>Minimum</th><th>Maksimum</th></tr></thead><tbody><tr><td><strong>MQ-2</strong></td><td><input type="number" class="form-control" value="150"></td><td><input type="number" class="form-control" value="800"></td></tr><tr><td><strong>MQ-7</strong></td><td><input type="number" class="form-control" value="100"></td><td><input type="number" class="form-control" value="600"></td></tr><tr><td><strong>MQ-135</strong></td><td><input type="number" class="form-control" value="150"></td><td><input type="number" class="form-control" value="800"></td></tr></tbody></table><div class="note-box mt-3"><i class="bi bi-info-circle text-primary"></i><span>Nilai ini hanya dokumentasi tampilan. Threshold operasional tetap berada pada kode Arduino.</span></div></div><div class="panel"><div class="panel-title"><div><h5>2. Parameter Fuzzy</h5><p>Basis aturan Fuzzy TSK untuk menentukan status sistem.</p></div><div class="icon-circle icon-green"><i class="bi bi-diagram-3"></i></div></div><table class="custom-table"><thead><tr><th>MQ-2</th><th>MQ-7</th><th>MQ-135</th><th>Status</th><th>Aksi</th></tr></thead><tbody><tr><td>Rendah</td><td>Rendah</td><td>Rendah</td><td><span class="status-badge badge-normal"><i class="bi bi-check-circle-fill"></i> Normal</span></td><td><button class="btn-soft-secondary"><i class="bi bi-pencil-square"></i></button></td></tr><tr><td>Sedang</td><td>Rendah</td><td>Sedang</td><td><span class="status-badge badge-warning"><i class="bi bi-exclamation-triangle-fill"></i> Warning</span></td><td><button class="btn-soft-secondary"><i class="bi bi-pencil-square"></i></button></td></tr><tr><td>Tinggi</td><td>Tinggi</td><td>Tinggi</td><td><span class="status-badge badge-bahaya"><i class="bi bi-x-octagon-fill"></i> Bahaya</span></td><td><button class="btn-soft-secondary"><i class="bi bi-pencil-square"></i></button></td></tr></tbody></table><div class="rule-add"><i class="bi bi-plus-circle"></i>Tambah Rule</div></div></div>
+<div class="grid-3"><div class="panel"><div class="panel-title"><div><h5>3. Interval Pembacaan</h5><p>Jarak waktu pembacaan data sensor.</p></div><div class="icon-circle icon-yellow"><i class="bi bi-stopwatch"></i></div></div><label class="form-label">Pilih Interval</label><select class="form-select"><option>5 detik</option><option>10 detik</option><option>1 menit</option></select></div><div class="panel"><div class="panel-title"><div><h5>4. Notifikasi</h5><p>Aktifkan jenis notifikasi sistem.</p></div><div class="icon-circle icon-red"><i class="bi bi-bell"></i></div></div><div class="switch-card"><span><i class="bi bi-telegram"></i> Notifikasi Telegram</span><input type="checkbox" checked></div><div class="switch-card"><span><i class="bi bi-window-sidebar"></i> Mini App</span><input type="checkbox" checked></div></div><div class="panel"><div class="panel-title"><div><h5>Status Sistem</h5><p>Kondisi konfigurasi saat ini.</p></div><div class="icon-circle icon-green"><i class="bi bi-check2-circle"></i></div></div><div class="note-box"><i class="bi bi-shield-check text-primary"></i><span>Konfigurasi aktif. Node sensor siap mengirim data ke server melalui koneksi internet.</span></div></div></div>
+
+        </main>
+    </section>
+</div>
+
+<script>
+(function () {
+    function loadAppScript(src, fallbackSrc) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.onerror = function () {
+            if (fallbackSrc) loadAppScript(fallbackSrc, null);
+        };
+        document.body.appendChild(script);
+    }
+    loadAppScript('assets/js/app.js', 'public/assets/js/app.js');
+})();
+</script>
+
+</body>
+</html>

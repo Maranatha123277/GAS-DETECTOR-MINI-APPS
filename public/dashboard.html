@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Gas Monitor Mini App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="assets/css/gas-monitoring.css" onerror="this.onerror=null;this.href='public/assets/css/gas-monitoring.css';">
+</head>
+<body data-page="dashboard">
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <div class="brand-box">
+            <div class="brand-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+                <h4>Gas Monitor</h4>
+                <span>Fuzzy TSK System</span>
+            </div>
+        </div>
+
+        <div class="menu-label">Main Menu</div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="active"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+            <a href="analisis-fuzzy-tsk.html" class=""><i class="bi bi-diagram-3"></i><span>Analisis Fuzzy TSK</span></a>
+            <a href="history-log.html" class=""><i class="bi bi-clock-history"></i><span>History / Log</span></a>
+            <a href="pengaturan.html" class=""><i class="bi bi-sliders2-vertical"></i><span>Pengaturan</span></a>
+            <a href="dokumentasi.html" class=""><i class="bi bi-journal-text"></i><span>Dokumentasi</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="small-status"><span class="status-dot"></span>Sistem Online</div>
+        </div>
+    </aside>
+
+    <section class="app-main">
+        <header class="app-topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Monitoring kondisi gas rumah tangga secara real-time</p>
+                <div class="api-status" id="apiStatus">Menunggu data server...</div>
+            </div>
+            <div class="admin-profile">
+                <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+                <div><strong>Admin</strong><span>Administrator</span></div>
+            </div>
+        </header>
+
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="analisis-fuzzy-tsk.html" class="">Fuzzy</a>
+            <a href="history-log.html" class="">History</a>
+            <a href="pengaturan.html" class="">Pengaturan</a>
+            <a href="dokumentasi.html" class="">Dokumentasi</a>
+        </nav>
+
+        <main class="content-wrapper">
+
+<div class="gm-dashboard">
+    <section class="gm-hero">
+        <div class="gm-hero-left">
+            <div class="gm-hero-badge"><i class="bi bi-broadcast-pin"></i>Live Monitoring</div>
+            <h2>Sistem Monitoring Gas Rumah Tangga</h2>
+            <p>Sistem membaca sensor MQ-2, MQ-7, dan MQ-135 melalui ESP32, lalu menampilkan status keamanan berdasarkan hasil Fuzzy TSK yang dihitung pada kode Arduino.</p>
+            <div class="gm-hero-meta">
+                <div><i class="bi bi-wifi"></i><span>ESP32 Online</span></div>
+                <div><i class="bi bi-database-check"></i><span>Database Aktif</span></div>
+                <div><i class="bi bi-clock-history"></i><span>Update Otomatis</span></div>
+            </div>
+        </div>
+        <div class="gm-hero-status gm-status-idle" id="heroStatus">
+            <div class="gm-status-icon"><i class="bi bi-dash-circle-fill" id="statusIcon"></i></div>
+            <span>Status Sistem</span>
+            <h3 id="latestStatus">Belum Ada Data</h3>
+            <p>Skor Fuzzy TSK: <span id="latestScore">0</span></p>
+        </div>
+    </section>
+
+    <section class="gm-sensor-grid">
+        <div class="gm-sensor-card gm-card-blue">
+            <div class="gm-sensor-head"><div><span>Gas mudah terbakar</span><h3>MQ-2</h3></div><div class="gm-sensor-icon"><i class="bi bi-fire"></i></div></div>
+            <div class="gm-sensor-value"><span id="mq2Value">0</span><small>ppm</small></div>
+            <p>LPG, asap, propana, butana, metana.</p>
+        </div>
+        <div class="gm-sensor-card gm-card-green">
+            <div class="gm-sensor-head"><div><span>Karbon monoksida</span><h3>MQ-7</h3></div><div class="gm-sensor-icon"><i class="bi bi-cloud-haze2-fill"></i></div></div>
+            <div class="gm-sensor-value"><span id="mq7Value">0</span><small>ppm</small></div>
+            <p>CO hasil pembakaran tidak sempurna.</p>
+        </div>
+        <div class="gm-sensor-card gm-card-yellow">
+            <div class="gm-sensor-head"><div><span>Kualitas udara</span><h3>MQ-135</h3></div><div class="gm-sensor-icon"><i class="bi bi-wind"></i></div></div>
+            <div class="gm-sensor-value"><span id="mq135Value">0</span><small>ppm</small></div>
+            <p>NH3, NOx, benzena, asap, dan CO2.</p>
+        </div>
+    </section>
+
+    <section class="gm-content-grid">
+        <div class="gm-panel gm-chart-panel">
+            <div class="gm-panel-head"><div><span>Grafik Sensor</span><h3>Perubahan Nilai Sensor</h3></div><div class="gm-panel-action"><i class="bi bi-graph-up-arrow"></i></div></div>
+            <canvas id="sensorChart" height="120"></canvas>
+        </div>
+        
+    </section>
+
+    <section class="gm-bottom-grid">
+        <div class="gm-panel">
+            <div class="gm-panel-head"><div><span>Filter</span><h3>Filter Monitoring</h3></div><div class="gm-panel-action"><i class="bi bi-funnel-fill"></i></div></div>
+            <div class="gm-filter-grid"><div><label>Tanggal Mulai</label><input type="date"></div><div><label>Jenis Sensor</label><select><option>Semua Sensor</option><option>MQ-2</option><option>MQ-7</option><option>MQ-135</option></select></div></div>
+        </div>
+        <div class="gm-panel">
+            <div class="gm-panel-head"><div><span>Notifikasi</span><h3>Alert Terbaru</h3></div><div class="gm-panel-action"><i class="bi bi-bell-fill"></i></div></div>
+            <div class="gm-alert-list" id="alertList"></div>
+        </div>
+    </section>
+</div>
+        </main>
+    </section>
+</div>
+
+<script>
+(function () {
+    function loadAppScript(src, fallbackSrc) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.onerror = function () {
+            if (fallbackSrc) loadAppScript(fallbackSrc, null);
+        };
+        document.body.appendChild(script);
+    }
+    loadAppScript('assets/js/app.js', 'public/assets/js/app.js');
+})();
+</script>
+
+</body>
+</html>

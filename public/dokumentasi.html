@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dokumentasi | Gas Monitor Mini App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="assets/css/gas-monitoring.css" onerror="this.onerror=null;this.href='public/assets/css/gas-monitoring.css';">
+</head>
+<body data-page="docs">
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <div class="brand-box">
+            <div class="brand-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+                <h4>Gas Monitor</h4>
+                <span>Fuzzy TSK System</span>
+            </div>
+        </div>
+
+        <div class="menu-label">Main Menu</div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class=""><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+            <a href="analisis-fuzzy-tsk.html" class=""><i class="bi bi-diagram-3"></i><span>Analisis Fuzzy TSK</span></a>
+            <a href="history-log.html" class=""><i class="bi bi-clock-history"></i><span>History / Log</span></a>
+            <a href="pengaturan.html" class=""><i class="bi bi-sliders2-vertical"></i><span>Pengaturan</span></a>
+            <a href="dokumentasi.html" class="active"><i class="bi bi-journal-text"></i><span>Dokumentasi</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="small-status"><span class="status-dot"></span>Sistem Online</div>
+        </div>
+    </aside>
+
+    <section class="app-main">
+        <header class="app-topbar">
+            <div>
+                <h2>Dokumentasi</h2>
+                <p>Dokumentasi penggunaan dan arsitektur sistem</p>
+                <div class="api-status" id="apiStatus">Menunggu data server...</div>
+            </div>
+            <div class="admin-profile">
+                <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+                <div><strong>Admin</strong><span>Administrator</span></div>
+            </div>
+        </header>
+
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="">Dashboard</a>
+            <a href="analisis-fuzzy-tsk.html" class="">Fuzzy</a>
+            <a href="history-log.html" class="">History</a>
+            <a href="pengaturan.html" class="">Pengaturan</a>
+            <a href="dokumentasi.html" class="active">Dokumentasi</a>
+        </nav>
+
+        <main class="content-wrapper">
+
+<div class="docs-grid"><div class="panel"><div class="panel-title"><div><h5>Tentang Sistem</h5><p>Gambaran umum cara kerja platform.</p></div><div class="icon-circle icon-blue"><i class="bi bi-info-circle"></i></div></div><p style="color:var(--gm-text-sub); font-size:14px; line-height:1.7; margin:0 0 12px;">Sistem ini dirancang untuk memantau kondisi gas di lingkungan rumah tangga secara <strong>real-time</strong> menggunakan sensor MQ-2, MQ-7, dan MQ-135.</p><p style="color:var(--gm-text-sub); font-size:14px; line-height:1.7; margin:0;">Data sensor dan hasil Fuzzy TSK dihitung oleh <strong>ESP32</strong>, lalu dikirim ke server untuk disimpan dan ditampilkan pada Telegram Mini App.</p></div><div class="panel"><div class="panel-title"><div><h5>Arsitektur Sistem</h5><p>Alur data dari sensor hingga tampilan.</p></div><div class="icon-circle icon-green"><i class="bi bi-diagram-3"></i></div></div><div class="arch-flow"><div class="arch-flow-box"><i class="bi bi-wind"></i>Sensor MQ</div><span class="arch-flow-arrow">→</span><div class="arch-flow-box"><i class="bi bi-cpu"></i>ESP32</div><span class="arch-flow-arrow">→</span><div class="arch-flow-box"><i class="bi bi-wifi"></i>WiFi</div><span class="arch-flow-arrow">→</span><div class="arch-flow-box"><i class="bi bi-hdd-stack"></i>Node.js + MySQL</div><span class="arch-flow-arrow">→</span><div class="arch-flow-box"><i class="bi bi-telegram"></i>Mini App</div></div></div></div>
+<div class="docs-grid"><div class="panel"><div class="panel-title"><div><h5>Panduan Penggunaan</h5><p>Langkah-langkah mengoperasikan sistem.</p></div><div class="icon-circle icon-yellow"><i class="bi bi-journal-text"></i></div></div><ol class="guide-list"><li>Nyalakan alat dan pastikan sumber daya stabil.</li><li>Pastikan ESP32 terhubung ke jaringan WiFi.</li><li>ESP32 mengirim data ke endpoint <strong>/api/sensor-data</strong>.</li><li>Buka menu bot Telegram dan jalankan Mini App.</li><li>Pantau nilai sensor dan status pada halaman Dashboard.</li><li>Periksa History / Log untuk melihat riwayat pembacaan.</li></ol></div><div class="panel"><div class="panel-title"><div><h5>Daftar Sensor</h5><p>Spesifikasi dan kegunaan tiap sensor MQ.</p></div><div class="icon-circle icon-purple"><i class="bi bi-radioactive"></i></div></div><table class="custom-table"><thead><tr><th>Sensor</th><th>Gas Utama</th><th>Kegunaan</th></tr></thead><tbody><tr><td><strong>MQ-2</strong></td><td>LPG, propana, butana, metana, asap</td><td>Deteksi gas mudah terbakar</td></tr><tr><td><strong>MQ-7</strong></td><td>Karbon Monoksida (CO)</td><td>Deteksi CO berbahaya</td></tr><tr><td><strong>MQ-135</strong></td><td>NH3, NOx, benzena, asap, CO2</td><td>Monitoring kualitas udara</td></tr></tbody></table></div></div>
+
+        </main>
+    </section>
+</div>
+
+<script>
+(function () {
+    function loadAppScript(src, fallbackSrc) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.onerror = function () {
+            if (fallbackSrc) loadAppScript(fallbackSrc, null);
+        };
+        document.body.appendChild(script);
+    }
+    loadAppScript('assets/js/app.js', 'public/assets/js/app.js');
+})();
+</script>
+
+</body>
+</html>
